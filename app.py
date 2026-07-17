@@ -12,9 +12,9 @@ app = FastAPI(
     version="1.0"
 )
 
-# -------------------------
+
 # Load Model from Hugging Face
-# -------------------------
+
 MODEL_NAME = "SubodhKumarSahu2826/t5-text-summarizer"
 
 print("Loading model...")
@@ -22,9 +22,9 @@ print("Loading model...")
 model = T5ForConditionalGeneration.from_pretrained(MODEL_NAME)
 tokenizer = T5Tokenizer.from_pretrained(MODEL_NAME)
 
-# -------------------------
+
 # Device Configuration
-# -------------------------
+
 if torch.backends.mps.is_available():
     device = torch.device("mps")
 elif torch.cuda.is_available():
@@ -37,9 +37,9 @@ model.eval()
 
 print(f"Model loaded successfully on {device}")
 
-# -------------------------
+
 # Templates
-# -------------------------
+
 templates = Jinja2Templates(directory="templates")
 
 
@@ -83,15 +83,16 @@ def summarize_dialogue(dialogue: str) -> str:
     return summary
 
 
-# -------------------------
+
 # API Routes
-# -------------------------
+
 
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse(
-        "index.html",
-        {"request": request}
+        request=request,
+        name="index.html",
+        context={"request": request},
     )
 
 
